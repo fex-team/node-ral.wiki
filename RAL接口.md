@@ -149,8 +149,6 @@ app.get('/', function (req, req, next) {
 });
 ```
 
-具体示例可以参考 https://github.com/fex-team/node-ral/tree/master/example/express
-
 ## Config
 
 引用Config
