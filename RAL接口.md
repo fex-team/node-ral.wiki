@@ -19,7 +19,7 @@ var options = {
 	path: '/'
 };
 
-ral('SERVICE_NAME', options).on('data', function (data) {
+ral('SERVICE_NAME', options).on('data', function (data, extras) {
 
 }).on('error', function(error) {
 
@@ -29,6 +29,8 @@ ral('SERVICE_NAME', options).on('data', function (data) {
 ral接口中的 `options`  参数是一个对象，其中 `data` 属性为请求的数据，其余属性均为默认配置的覆盖。
 
 举例来说如果服务默认配置的是 `GET` 请求，但是使用服务的某个特定接口时希望使用 `POST` 请求，并且不希望为这个接口单独创建一个服务配置时，可以直接通过 `options` 覆盖原有配置。
+
+extras 中会保存一些与响应数据无关的额外数据，例如 HTTP 协议下，会返回 headers 与 statusCode。
 
 配置:
 
