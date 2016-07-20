@@ -176,3 +176,33 @@ config.enableUpdate()
 ### Config.isAutoUpdateEnabled
 
 检查 `config` 自动更新是否被激活
+
+## Promise
+
+node-ral 默认提供了 Promise 风格的请求接口
+
+引用RAL Promise库
+
+```javascript
+var ralPromise = require('node-ral').RALPromise
+```
+
+### ral
+
+调用RAL访问服务
+
+```javascript
+var options = {
+	data: {},         // 请求数据
+	pack: 'form',     // 覆盖模板配置
+	method: 'POST',
+	unpack: 'json',
+	path: '/'
+};
+
+ralPromise('SERVICE_NAME', options).then(function (data) {
+
+}).catch(function(error) {
+
+});
+```
