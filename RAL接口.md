@@ -184,7 +184,7 @@ node-ral 默认提供了 Promise 风格的请求接口
 引用RAL Promise库
 
 ```javascript
-var ralPromise = require('node-ral').RALPromise
+var ralP = require('node-ral').RALPromise
 ```
 
 ### ral
@@ -200,7 +200,7 @@ var options = {
 	path: '/'
 };
 
-ralPromise('SERVICE_NAME', options).then(function (data) {
+ralP('SERVICE_NAME', options).then(function (data) {
 
 }).catch(function(error) {
 
