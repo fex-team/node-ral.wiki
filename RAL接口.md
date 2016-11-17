@@ -115,7 +115,7 @@ ral.init({
             logger: {
                 log_path: path.join(__dirname, '../logs'),
                 app: 'yog-ral',
-                logInstance: function () {
+                logInstance: function (options) {
                     return {
                         notice: function (msg) {
                         },
