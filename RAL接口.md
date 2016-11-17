@@ -103,6 +103,41 @@ ral.init({
 	默认值：`all`
 	用途：设置当前IDC，负载均衡策略会仅使用IDC匹配的后端服务器，此配置会被配置目录中的 `idc.conf` 配置覆盖。
 
+- `logInstance`
+
+	格式：`Function`
+	默认值：`undefined`
+	用途：自定义日志库，只需要按照 RAL 指定的接口模式，就可以实现自定义日志组件的接入，替换 RAL 原始的日志框架
+
+        ```javascript
+        ral.init({
+            confDir: path.join(__dirname, './config/customLogConfig'),
+            logger: {
+                log_path: path.join(__dirname, '../logs'),
+                app: 'yog-ral',
+                logInstance: function () {
+                    return {
+                        notice: function (msg) {
+                        },
+                        warning: function (msg) {
+                            
+                        },
+                        trace: function (msg) {
+                            
+                        },
+                        fatal: function (msg) {
+                            
+                        },
+                        debug: function (msg) {
+                            
+                        }
+                    }
+                }
+            },
+            currentIDC: 'tc'
+        });
+        ```
+
 ### ral.getRawConf
 
 获取服务的原始配置
