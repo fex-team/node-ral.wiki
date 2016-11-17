@@ -109,7 +109,7 @@ ral.init({
 	默认值：`undefined`
 	用途：自定义日志库，只需要按照 RAL 指定的接口模式，就可以实现自定义日志组件的接入，替换 RAL 原始的日志框架
 
-        ```javascript
+        ```
         ral.init({
             confDir: path.join(__dirname, './config/customLogConfig'),
             logger: {
